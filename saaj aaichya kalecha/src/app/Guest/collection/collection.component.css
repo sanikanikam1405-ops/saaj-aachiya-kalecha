@@ -1,0 +1,290 @@
+
+/* ================= GENERAL ================= */
+
+:host {
+  display: block;
+  color: #303b24;
+  font-family: Arial, sans-serif;
+  background: #fbfbea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ================= COLLECTION HERO ================= */
+
+.collection-hero {
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+
+  background: linear-gradient(
+    135deg,
+    #e9efcb,
+    #f7f8e8
+  );
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.hero-tag,
+.section-heading span {
+  color: #5d702e;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.hero-content h1 {
+  color: #303b24;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 5vw, 56px);
+  margin: 18px 0;
+}
+
+.hero-content p {
+  color: #535b43;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto 28px;
+}
+
+/* ================= SHOP BUTTON ================= */
+
+.shop-btn {
+  display: inline-block;
+  background: #657b32;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 13px 27px;
+  border-radius: 30px;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.shop-btn:hover {
+  background: #354326;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(48, 59, 36, 0.18);
+}
+
+/* ================= COLLECTION SECTION ================= */
+
+.collection-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 65px 22px;
+  background: #fbfbea;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-heading h2 {
+  color: #303b24;
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: #535b43;
+}
+
+/* ================= COLLECTION GRID ================= */
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* ================= COLLECTION CARDS ================= */
+
+.collection-card {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #d7e0b4;
+  border-radius: 15px;
+  overflow: hidden;
+
+  box-shadow: 0 5px 22px rgba(48, 59, 36, 0.09);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.collection-card:hover {
+  transform: translateY(-7px);
+  border-color: #a9c451;
+
+  box-shadow: 0 12px 28px rgba(48, 59, 36, 0.17);
+}
+
+/* ================= COLLECTION IMAGES ================= */
+
+.collection-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  background: #e5ebc5;
+}
+
+/* ================= CARD CONTENT ================= */
+
+.card-content {
+  padding: 23px;
+}
+
+.category {
+  color: #5d702e;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.card-content h3 {
+  color: #354326;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.card-content p {
+  color: #535b43;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 76px;
+}
+
+/* ================= VIEW LINK ================= */
+
+.view-link {
+  color: #53652d;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.view-link:hover {
+  color: #303b24;
+  text-decoration: underline;
+}
+
+/* ================= COLLECTION FOOTER ================= */
+
+.collection-footer {
+  text-align: center;
+  padding: 55px 20px;
+
+  background: #e9efcb;
+  border-top: 1px solid #d7e0b4;
+}
+
+.collection-footer h2 {
+  color: #303b24;
+  font-family: Georgia, serif;
+  font-size: 34px;
+}
+
+.collection-footer p {
+  color: #535b43;
+  margin: 15px 0 25px;
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+.shop-btn:focus-visible,
+.view-link:focus-visible {
+  outline: 3px solid #657b32;
+  outline-offset: 4px;
+}
+
+/* ================= TABLET RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collection-card img {
+    height: 250px;
+  }
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 576px) {
+  .collection-hero {
+    min-height: 320px;
+    padding: 45px 20px;
+  }
+
+  .collection-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .collection-card img {
+    height: 300px;
+  }
+
+  .collection-section {
+    padding: 45px 18px;
+  }
+
+  .collection-footer h2 {
+    font-size: 28px;
+  }
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-card,
+  .shop-btn,
+  .view-link {
+    transition: none;
+  }
+
+  .collection-card:hover,
+  .shop-btn:hover {
+    transform: none;
+  }
+}
+.brand-name {
+  text-align: center;
+  padding: 15px;
+}
+
+.brand-name h1 {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 54px;
+  font-weight: bold;
+  color: #354d06;
+  letter-spacing: 1px;
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.15);
+  margin-bottom: 8px;
+}
+
+.brand-name p {
+  color: #829447;
+  font-size: 14px;
+  letter-spacing: 2px;
+}

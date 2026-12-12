@@ -1,0 +1,124 @@
+<section class="design-details-page">
+  <header class="design-header">
+    <p class="eyebrow">❀ ॥ साज आईच्या कलेचा ॥ ❀</p>
+
+    <h1>{{ title }}</h1>
+
+    <p class="header-description">
+      Discover beautiful boutique designs crafted with love.
+    </p>
+
+    <a routerLink="/designs" class="back-button">
+      ← Back to All Designs
+    </a>
+  </header>
+
+  <main class="gallery-container">
+    <p *ngIf="orderError" class="order-error" role="alert">
+      {{ orderError }}
+    </p>
+
+    <p *ngIf="loading" class="loading-message">Loading designs...</p>
+
+    <p *ngIf="errorMessage" class="error-message" role="alert">
+      {{ errorMessage }}
+    </p>
+
+    <div
+      class="design-grid"
+      *ngIf="!loading && !errorMessage && designs.length > 0"
+    >
+      <article class="design-card" *ngFor="let design of designs">
+        <button
+          type="button"
+          class="image-button"
+          (click)="openImage(design)"
+          [attr.aria-label]="'View larger image of ' + design.name"
+        >
+          <img [src]="design.image" [alt]="design.name" loading="lazy" />
+          <span class="image-overlay">View Image</span>
+        </button>
+
+        <div class="design-content">
+          <h2>{{ design.name }}</h2>
+          <p>{{ design.description }}</p>
+          <p class="design-price">Price: ₹{{ design.price }}</p>
+
+          <button
+            type="button"
+            class="view-design-button"
+            (click)="openImage(design)"
+          >
+            View Design →
+          </button>
+
+          <button
+            type="button"
+            class="order-button"
+            (click)="placeOrder(design)"
+            [disabled]="placingOrderId === design.id"
+          >
+            {{
+              placingOrderId === design.id
+                ? 'Placing Order...'
+                : 'Order This Design'
+            }}
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <div
+      class="empty-state"
+      *ngIf="!loading && !errorMessage && designs.length === 0"
+    >
+      <h2>No Designs Available</h2>
+      <p>There are no active designs in this category yet.</p>
+
+      <a routerLink="/designs" class="back-button">
+        Explore All Designs
+      </a>
+    </div>
+  </main>
+</section>
+
+<div
+  class="image-modal"
+  *ngIf="selectedDesign as selected"
+  (click)="closeImage()"
+  (keydown.escape)="closeImage()"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="selected.name"
+  tabindex="0"
+>
+  <button
+    type="button"
+    class="close-modal"
+    aria-label="Close image preview"
+    (click)="closeImage()"
+  >
+    ×
+  </button>
+
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <img [src]="selected.image" [alt]="selected.name" class="modal-image" />
+
+    <h2>{{ selected.name }}</h2>
+    <p>{{ selected.description }}</p>
+    <p class="design-price">Price: ₹{{ selected.price }}</p>
+
+    <button
+      type="button"
+      class="order-button"
+      (click)="placeOrder(selected)"
+      [disabled]="placingOrderId === selected.id"
+    >
+      {{
+        placingOrderId === selected.id
+          ? 'Placing Order...'
+          : 'Order This Design'
+      }}
+    </button>
+  </div>
+</div>

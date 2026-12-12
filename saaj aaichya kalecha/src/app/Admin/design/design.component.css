@@ -1,0 +1,366 @@
+:host {
+  display: block;
+  color: #34272b;
+  font-family: Arial, sans-serif;
+}
+
+.admin-design-page {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+  color: #713447;
+  font-size: 30px;
+}
+
+.page-header p {
+  margin: 0;
+  color: #77696d;
+}
+
+.design-form-section,
+.design-list-section {
+  margin-bottom: 28px;
+  padding: 24px;
+  border: 1px solid #eadfe2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(63, 36, 45, 0.06);
+}
+
+.design-form-section h2,
+.design-list-section h2 {
+  margin: 0 0 20px;
+  color: #713447;
+  font-size: 21px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group:nth-child(3),
+.form-group:nth-child(5),
+.form-actions {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: #44373b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 11px 12px;
+  box-sizing: border-box;
+  border: 1px solid #d9cdd1;
+  border-radius: 7px;
+  background: #fff;
+  color: #34272b;
+  font: inherit;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #914052;
+  outline: 3px solid rgba(145, 64, 82, 0.12);
+}
+
+.form-actions,
+.item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 7px;
+  background: #914052;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #743344;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+button.secondary-button {
+  border: 1px solid #cdbbc1;
+  background: #fff;
+  color: #713447;
+}
+
+button.secondary-button:hover {
+  background: #f8f1f3;
+}
+
+button.delete-button {
+  background: #a9323f;
+}
+
+button.delete-button:hover {
+  background: #852632;
+}
+
+.success-message,
+.error-message {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 7px;
+}
+
+.success-message {
+  background: #edf8f0;
+  color: #236b3b;
+}
+
+.error-message {
+  background: #fff0f1;
+  color: #9c2533;
+}
+
+.design-list {
+  display: grid;
+  gap: 14px;
+}
+
+.design-item {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  border: 1px solid #eadfe2;
+  border-radius: 10px;
+}
+
+.design-item img {
+  width: 110px;
+  height: 110px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f5eef0;
+}
+
+.design-info {
+  min-width: 0;
+}
+
+.design-info h3 {
+  margin: 0 0 6px;
+  color: #713447;
+}
+
+.design-info p {
+  margin: 5px 0;
+  color: #706267;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #edf8f0;
+  color: #236b3b;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.item-actions {
+  justify-content: flex-end;
+}
+
+@media (max-width: 700px) {
+  .admin-design-page {
+    padding: 18px 12px;
+  }
+
+  .design-form-section,
+  .design-list-section {
+    padding: 18px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group:nth-child(3),
+  .form-group:nth-child(5),
+  .form-actions {
+    grid-column: auto;
+  }
+
+  .design-item {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .design-item img {
+    width: 76px;
+    height: 76px;
+  }
+
+  .item-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+.design-form-section {
+  max-width: 680px;
+  margin: 0 auto 24px;
+  padding: 18px 20px;
+}
+
+.design-form-section h2 {
+  margin-bottom: 14px;
+  font-size: 19px;
+}
+
+.design-form-section form {
+  gap: 12px;
+}
+
+.design-form-section .form-group input,
+.design-form-section .form-group textarea,
+.design-form-section .form-group select {
+  padding: 9px 11px;
+}
+.design-list-section {
+  padding: 22px;
+  border: 1px solid #eadde0;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff, #fffaf8);
+  box-shadow: 0 8px 24px rgba(75, 42, 50, 0.07);
+}
+
+.design-list-section h2 {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0e5e5;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.design-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+.design-item {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 14px;
+  padding: 15px;
+  border: 1px solid #eee2e3;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 13px rgba(75, 42, 50, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.design-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(75, 42, 50, 0.11);
+}
+
+.design-item img {
+  width: 88px;
+  height: 100px;
+  border: 1px solid #f0e3e2;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #fbf3f1;
+}
+
+.design-info h3 {
+  margin: 1px 0 7px;
+  color: #713447;
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
+.design-info p {
+  margin: 5px 0;
+  color: #76686d;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.design-info p:first-of-type {
+  color: #9a684b;
+  font-weight: 600;
+}
+
+.status {
+  margin-top: 8px;
+  padding: 5px 10px;
+  border: 1px solid #d6ead9;
+  border-radius: 20px;
+  background: #eff8f0;
+  color: #347247;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.item-actions {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  padding-top: 10px;
+  border-top: 1px solid #f2e9e8;
+}
+
+.item-actions button {
+  min-width: 78px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .design-list-section {
+    padding: 16px;
+  }
+
+  .design-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,86 @@
+<section class="contact-page">
+  <header class="contact-header">
+    <p class="eyebrow">WE ARE HERE TO HELP</p>
+    <h1>Contact Our Boutique</h1>
+    <p>Send us your question or design enquiry. We’ll get back to you.</p>
+  </header>
+
+  <div class="contact-layout">
+    <aside class="contact-note">
+      <span class="contact-flower" aria-hidden="true">✿</span>
+      <h2>Let’s talk about your design</h2>
+      <p>
+        Have a question about a blouse, fitting, or an order?
+        Leave us a message using the form.
+      </p>
+      <p class="location">Saaj Aaichya Kalecha · Satara, Maharashtra</p>
+    </aside>
+
+    <form
+      #enquiryForm="ngForm"
+      class="contact-form"
+      (ngSubmit)="submitEnquiry()"
+    >
+      <p
+        *ngIf="feedbackMessage"
+        class="form-message"
+        [class.error-message]="isError"
+        [class.success-message]="!isError"
+        role="status"
+      >
+        {{ feedbackMessage }}
+      </p>
+
+      <label for="fullName">Full Name</label>
+      <input
+        id="fullName"
+        name="fullName"
+        type="text"
+        [(ngModel)]="form.fullName"
+        required
+        placeholder="Enter your name"
+      />
+
+      <label for="email">Email Address</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="form.email"
+        required
+        email
+        placeholder="Enter your email"
+      />
+
+      <label for="mobile">Mobile Number</label>
+      <input
+        id="mobile"
+        name="mobile"
+        type="tel"
+        [(ngModel)]="form.mobile"
+        required
+        pattern="[0-9]{10}"
+        maxlength="10"
+        placeholder="10-digit mobile number"
+      />
+
+      <label for="message">Your Message</label>
+      <textarea
+        id="message"
+        name="message"
+        [(ngModel)]="form.message"
+        required
+        maxlength="1000"
+        rows="5"
+        placeholder="How can we help you?"
+      ></textarea>
+
+      <button
+        type="submit"
+        [disabled]="enquiryForm.invalid || submitting"
+      >
+        {{ submitting ? 'Sending...' : 'Send Enquiry' }}
+      </button>
+    </form>
+  </div>
+</section>

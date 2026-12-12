@@ -1,0 +1,151 @@
+.contact-page {
+  width: min(1050px, calc(100% - 32px));
+  margin: 34px auto;
+  color: #542a35;
+}
+
+.contact-header {
+  margin-bottom: 24px;
+  padding: 28px;
+  border: 1px solid #f0dcd7;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #fffaf7, #f8e9e6);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #a34b52;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.contact-header h1 {
+  margin: 0 0 8px;
+  color: #672d40;
+  font-family: Georgia, serif;
+  font-size: 36px;
+}
+
+.contact-header p:last-child {
+  margin: 0;
+  color: #80666a;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 20px;
+}
+
+.contact-note,
+.contact-form {
+  padding: 28px;
+  border: 1px solid #efdfdc;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 22px #572c3510;
+}
+
+.contact-note {
+  background: #fffaf8;
+}
+
+.contact-flower {
+  color: #a34b52;
+  font-size: 38px;
+}
+
+.contact-note h2 {
+  color: #672d40;
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.contact-note p {
+  color: #80666a;
+  line-height: 1.7;
+}
+
+.location {
+  margin-top: 28px;
+  font-weight: 600;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form label {
+  margin-top: 8px;
+  color: #673946;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #e7c9c3;
+  border-radius: 8px;
+  background: #fffdfc;
+  color: #542a35;
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #a34b52;
+  outline: none;
+  box-shadow: 0 0 0 3px #a34b5218;
+}
+
+.contact-form button {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 9px;
+  background: #934153;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-message {
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.success-message {
+  background: #eaf7ed;
+  color: #23653a;
+}
+
+.error-message {
+  background: #fff0f0;
+  color: #a02e37;
+}
+
+@media (max-width: 700px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-header h1 {
+    font-size: 30px;
+  }
+}

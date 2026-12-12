@@ -1,0 +1,68 @@
+<section class="payments-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">YOUR BOUTIQUE PAYMENTS</p>
+      <h1>My Payments</h1>
+      <p>View your payment details and current status.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadPayments()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Loading...' : 'Refresh' }}
+    </button>
+  </header>
+
+  <p *ngIf="errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading" class="info-message">Loading your payments...</p>
+
+  <div
+    *ngIf="!loading && !errorMessage && payments.length === 0"
+    class="empty-state"
+  >
+    <h2>No payments yet</h2>
+    <p>Your payment records will appear here after an order is placed.</p>
+  </div>
+
+  <div class="payment-list" *ngIf="!loading && payments.length > 0">
+    <article class="payment-card" *ngFor="let payment of payments">
+      <header class="payment-heading">
+        <div>
+          <p class="eyebrow">PAYMENT</p>
+          <h2>Order #{{ orderId(payment.order) }}</h2>
+          <p>{{ payment.createdAt | date: 'mediumDate' }}</p>
+        </div>
+
+        <span
+          class="status-badge"
+          [ngClass]="'status-' + payment.paymentStatus"
+        >
+          {{ payment.paymentStatus | titlecase }}
+        </span>
+      </header>
+
+      <div class="payment-details">
+        <div>
+          <span>Amount</span>
+          <strong>₹{{ payment.amount }}</strong>
+        </div>
+
+        <div>
+          <span>Payment Method</span>
+          <strong>{{ payment.paymentMethod | titlecase }}</strong>
+        </div>
+
+        <div *ngIf="payment.referenceNumber">
+          <span>Reference Number</span>
+          <strong>{{ payment.referenceNumber }}</strong>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

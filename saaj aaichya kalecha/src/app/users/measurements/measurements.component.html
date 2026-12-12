@@ -1,0 +1,107 @@
+<section class="measurements-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">YOUR BOUTIQUE PROFILE</p>
+      <h1>My Measurements</h1>
+      <p>Enter your measurements in centimetres for a comfortable fit.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-btn"
+      (click)="loadMeasurements()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Loading...' : 'Refresh' }}
+    </button>
+  </header>
+
+  <p
+    *ngIf="message"
+    class="message"
+    [class.error-message]="isError"
+    [class.success-message]="!isError"
+    role="status"
+  >
+    {{ message }}
+  </p>
+
+  <p *ngIf="loading" class="info-message">Loading your measurements...</p>
+
+  <form
+    *ngIf="!loading"
+    #measurementForm="ngForm"
+    class="measurement-card"
+    (ngSubmit)="saveMeasurements()"
+  >
+    <div class="form-heading">
+      <h2>Measurement Details</h2>
+      <span>All measurements are in cm</span>
+    </div>
+
+    <div class="measurement-grid">
+      <label>
+        Bust
+        <input type="number" name="bust" [(ngModel)]="form.bust" min="1" required />
+      </label>
+
+      <label>
+        Waist
+        <input type="number" name="waist" [(ngModel)]="form.waist" min="1" required />
+      </label>
+
+      <label>
+        Hip
+        <input type="number" name="hip" [(ngModel)]="form.hip" min="1" required />
+      </label>
+
+      <label>
+        Shoulder
+        <input type="number" name="shoulder" [(ngModel)]="form.shoulder" min="1" required />
+      </label>
+
+      <label>
+        Blouse Length
+        <input type="number" name="blouseLength" [(ngModel)]="form.blouseLength" min="1" required />
+      </label>
+
+      <label>
+        Sleeve Length
+        <input type="number" name="sleeveLength" [(ngModel)]="form.sleeveLength" min="1" required />
+      </label>
+
+      <label>
+        Armhole
+        <input type="number" name="armhole" [(ngModel)]="form.armhole" min="1" required />
+      </label>
+
+      <label>
+        Front Neck Depth
+        <input type="number" name="frontNeckDepth" [(ngModel)]="form.frontNeckDepth" min="1" required />
+      </label>
+
+      <label>
+        Back Neck Depth
+        <input type="number" name="backNeckDepth" [(ngModel)]="form.backNeckDepth" min="1" required />
+      </label>
+    </div>
+
+    <label class="notes-field">
+      Notes for the Boutique
+      <textarea
+        name="notes"
+        [(ngModel)]="form.notes"
+        rows="4"
+        placeholder="Add any fitting preferences"
+      ></textarea>
+    </label>
+
+    <button
+      type="submit"
+      class="save-btn"
+      [disabled]="measurementForm.invalid || saving"
+    >
+      {{ saving ? 'Saving...' : 'Save Measurements' }}
+    </button>
+  </form>
+</section>

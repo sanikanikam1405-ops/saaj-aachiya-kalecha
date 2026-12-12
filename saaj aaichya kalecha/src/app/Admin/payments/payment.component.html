@@ -1,0 +1,58 @@
+<section class="payments-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h2>Payment Management</h2>
+      <p>View customer payments and update their status.</p>
+    </div>
+
+    <button type="button" (click)="loadPayments()" [disabled]="loading">
+      {{ loading ? 'Loading...' : 'Refresh Payments' }}
+    </button>
+  </header>
+
+  <p *ngIf="message" class="success-message">{{ message }}</p>
+  <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+  <p *ngIf="loading">Loading payments...</p>
+
+  <div class="table-wrap" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Amount</th>
+          <th>Payment Method</th>
+          <th>Status</th>
+          <th>Update Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let payment of payments">
+          <td>{{ payment.order?._id || payment.order || '—' }}</td>
+          <td>{{ payment.customer?.fullName || payment.customer?.email || '—' }}</td>
+          <td>₹{{ payment.amount }}</td>
+          <td>{{ payment.paymentMethod }}</td>
+          <td>{{ payment.paymentStatus | titlecase }}</td>
+          <td>
+            <select
+              #statusSelect
+              [value]="payment.paymentStatus"
+              (change)="updateStatus(payment, statusSelect.value)"
+            >
+              <option value="pending">Pending</option>
+              <option value="paid">Paid</option>
+              <option value="failed">Failed</option>
+              <option value="refunded">Refunded</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr *ngIf="payments.length === 0">
+          <td colspan="6">No payments found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

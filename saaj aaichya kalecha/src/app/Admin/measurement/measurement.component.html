@@ -1,0 +1,46 @@
+<section class="measurements-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Customer Measurements</h1>
+      <p>View the measurements saved by customers.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadMeasurements()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Loading...' : 'Refresh' }}
+    </button>
+  </header>
+
+  <p *ngIf="message" class="message" [class.error]="isError" role="status">
+    {{ message }}
+  </p>
+
+  <p *ngIf="loading" class="loading-message">
+    Loading measurements...
+  </p>
+
+  <div class="table-wrap" *ngIf="!loading && measurements.length">
+    <table>
+      <thead>
+        <tr>
+          <th *ngFor="let column of columns">
+            {{ column }}
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let measurement of measurements">
+          <td *ngFor="let column of columns">
+            {{ displayValue(measurement[column]) }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

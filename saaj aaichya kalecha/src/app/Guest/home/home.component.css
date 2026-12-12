@@ -1,0 +1,485 @@
+:host {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  color:  rgb(31, 58, 32)
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.home-hero,
+.welcome-section,
+.home-services,
+.home-about,
+.home-final-cta {
+  width: 100%;
+}
+
+/* ================= HERO BANNER ================= */
+
+.home-hero {
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 75px 24px;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(20, 35, 15, 0.78),
+      rgba(77, 99, 40, 0.58)
+    ),
+    url('/images/boutique-banner.jpg')
+      center center / cover no-repeat;
+
+  border-bottom: 5px solid #dce7a5;
+}
+
+.home-hero-content {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  color: #ffffff;
+}
+
+.home-hero .eyebrow {
+  color: #e6f3ad;
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: bold;
+  margin-bottom: 23px;
+  text-transform: uppercase;
+}
+
+.home-hero h1 {
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 5vw, 62px);
+  font-weight: normal;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  margin: 20px 0 24px;
+
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+.home-hero-content > p:not(.eyebrow) {
+  color: #f5f7e9;
+  font-size: 17px;
+  line-height: 1.9;
+  max-width: 650px;
+  margin: 0 auto 34px;
+}
+
+/* ================= BUTTONS ================= */
+
+.hero-button,
+.design-button {
+  display: inline-block;
+  background: #c8dc70;
+  color: #29351d;
+
+  text-decoration: none;
+  padding: 13px 27px;
+
+  border: 1px solid #c8dc70;
+  border-radius: 30px;
+
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.2px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.hero-button:hover,
+.design-button:hover {
+  background: #42552b;
+  color: #ffffff;
+  border-color: #a9c451;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 18px rgba(51, 68, 31, 0.18);
+}
+
+/* ================= COMMON EYEBROW ================= */
+
+.eyebrow {
+  color: #71833a;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+/* ================= WELCOME SECTION ================= */
+
+.welcome-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 85px 28px;
+  text-align: center;
+  background: #fffff5;
+}
+
+.welcome-section h2,
+.section-heading h2,
+.home-about h2,
+.home-final-cta h2 {
+  color: #354326;
+  font-family: Georgia, serif;
+  font-size: clamp(29px, 4vw, 42px);
+  font-weight: normal;
+  line-height: 1.35;
+  margin: 0 0 22px;
+}
+
+.welcome-section > p:last-child,
+.home-about > p:not(.eyebrow) {
+  color: #626851;
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 0;
+}
+
+/* ================= OUR DESIGNS ================= */
+
+.home-services {
+  background: #f5f7df;
+  padding: 80px 25px;
+
+  border-top: 1px solid #e6ebc6;
+  border-bottom: 1px solid #e6ebc6;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 45px;
+}
+
+.section-heading .eyebrow {
+  color: #71833a;
+}
+
+.section-heading > p:last-child {
+  color: #626851;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* ================= DESIGN GRID ================= */
+
+.services-grid {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* ================= DESIGN CARDS ================= */
+
+.service-card {
+  min-width: 0;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+  border: 1px solid #e2e9c8;
+  border-radius: 16px;
+  overflow: hidden;
+
+  box-shadow: 0 7px 24px rgba(68, 85, 42, 0.07);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: #b8cc70;
+
+  box-shadow: 0 16px 32px rgba(68, 85, 42, 0.15);
+}
+
+/* ================= DESIGN IMAGES ================= */
+
+.design-image {
+  display: block;
+  width: 100%;
+
+  height: 310px;
+  min-height: 310px;
+  flex-shrink: 0;
+
+  object-fit: cover;
+  object-position: center;
+
+  background: #eaf0cf;
+
+  transition: transform 0.45s ease;
+}
+
+.service-card:hover .design-image {
+  transform: scale(1.035);
+}
+
+/* ================= CARD CONTENT ================= */
+
+.design-content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  padding: 28px 22px;
+}
+
+.design-content h3 {
+  color: #354326;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: normal;
+  line-height: 1.4;
+
+  margin: 0 0 14px;
+}
+
+.design-content p {
+  color: #626851;
+  font-size: 14px;
+  line-height: 1.9;
+
+  margin: 0 0 24px;
+  flex: 1;
+}
+
+.design-button {
+  margin-top: auto;
+  padding: 11px 23px;
+}
+
+/* ================= VIEW ALL COLLECTIONS ================= */
+
+.home-cta {
+  text-align: center;
+  margin-top: 45px;
+}
+
+/* ================= ABOUT SECTION ================= */
+
+.home-about {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 85px 28px;
+  text-align: center;
+  background: #fffff5;
+}
+
+.home-about .eyebrow {
+  color: #71833a;
+}
+
+.text-link {
+  display: inline-block;
+
+  color: #53652d;
+  text-decoration: none;
+  font-weight: bold;
+
+  border-bottom: 2px solid #c8dc70;
+  padding-bottom: 6px;
+  margin-top: 26px;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.text-link:hover {
+  color: #303f22;
+  border-color: #829b42;
+}
+
+/* ================= FINAL CALL TO ACTION ================= */
+
+.home-final-cta {
+  background: linear-gradient(
+    135deg,
+    #354326,
+    #586c36
+  );
+
+  padding: 75px 25px;
+  text-align: center;
+
+  border-top: 5px solid #c8dc70;
+}
+
+.home-final-cta h2 {
+  color: #fffff5;
+}
+
+.home-final-cta p {
+  color: #edf2dc;
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 0 auto 30px;
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+.hero-button:focus-visible,
+.design-button:focus-visible,
+.text-link:focus-visible {
+  outline: 3px solid #91a94d;
+  outline-offset: 4px;
+}
+
+/* ================= TABLET RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .home-hero {
+    min-height: 470px;
+  }
+
+  .design-image {
+    height: 280px;
+    min-height: 280px;
+  }
+
+  .welcome-section,
+  .home-about {
+    padding: 65px 25px;
+  }
+
+  .home-services {
+    padding: 65px 22px;
+  }
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 600px) {
+  .home-hero {
+    min-height: 420px;
+    padding: 55px 20px;
+  }
+
+  .home-hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+  }
+
+  .home-hero-content > p:not(.eyebrow) {
+    font-size: 15px;
+  }
+
+  .welcome-section {
+    padding: 50px 20px;
+  }
+
+  .home-services {
+    padding: 50px 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    gap: 25px;
+  }
+
+  .design-image {
+    height: 350px;
+    min-height: 350px;
+  }
+
+  .design-content {
+    padding: 24px 20px;
+  }
+
+  .design-content h3 {
+    font-size: 22px;
+  }
+
+  .home-about {
+    padding: 50px 20px;
+  }
+
+  .home-final-cta {
+    padding: 52px 20px;
+  }
+
+  .hero-button {
+    padding: 12px 22px;
+    font-size: 13px;
+  }
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .design-image,
+  .hero-button,
+  .design-button,
+  .text-link {
+    transition: none;
+  }
+
+  .service-card:hover,
+  .hero-button:hover,
+  .design-button:hover {
+    transform: none;
+  }
+}
+
+.brand-name {
+  text-align: center;
+  padding: 15px;
+}
+
+.brand-name h1 {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 54px;
+  font-weight: bold;
+  color: #f7faf1;
+  letter-spacing: 1px;
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.15);
+  margin-bottom: 8px;
+}
+
+.brand-name p {
+  color: #829447;
+  font-size: 14px;
+  letter-spacing: 2px;
+}

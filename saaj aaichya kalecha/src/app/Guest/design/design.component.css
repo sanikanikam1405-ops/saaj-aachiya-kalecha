@@ -1,0 +1,332 @@
+
+/* ================= DESIGN PAGE ================= */
+
+:host {
+  display: block;
+  color: #3d2525;
+  font-family: 'Poppins', sans-serif;
+}
+
+.design-hero,
+.design-intro,
+.design-gallery,
+.design-custom {
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  color: #a65d63;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+
+/* ================= HERO SECTION ================= */
+
+.design-hero {
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 25px;
+  background: #f6eae4;
+  color: #492b30;
+}
+
+.design-hero-content {
+  max-width: 750px;
+  margin: auto;
+}
+
+.design-hero .eyebrow {
+  color: #a65d63;
+}
+
+.design-hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 15px 0 25px;
+  color: #492b30;
+}
+
+.design-hero-content > p:not(.eyebrow) {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #766363;
+}
+
+
+/* ================= BUTTONS ================= */
+
+.hero-button,
+.design-button {
+  display: inline-block;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.hero-button {
+  background: #a65d63;
+  color: #ffffff;
+  padding: 15px 30px;
+  border: 1px solid #a65d63;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.hero-button:hover {
+  background: #7d4148;
+  border-color: #7d4148;
+  transform: translateY(-3px);
+}
+
+
+/* ================= INTRO SECTION ================= */
+
+.design-intro {
+  padding: 85px 25px;
+  text-align: center;
+  background: #fffaf6;
+}
+
+.design-intro h2,
+.section-heading h2,
+.design-custom h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 500;
+  color: #492b30;
+  margin: 10px 0 22px;
+}
+
+.design-intro > p:last-child {
+  max-width: 720px;
+  margin: auto;
+  color: #766363;
+  font-size: 15px;
+  line-height: 2;
+}
+
+
+/* ================= DESIGN GALLERY ================= */
+
+.design-gallery {
+  padding: 80px 6%;
+  background: #ffffff;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading > p:last-child {
+  color: #806d6d;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+/* ================= DESIGN GRID ================= */
+
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+
+/* ================= DESIGN CARDS ================= */
+
+.design-card {
+  background: #fffaf7;
+  overflow: hidden;
+  border: 1px solid #f0e3dc;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.design-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(76, 39, 43, 0.12);
+}
+
+.design-card img {
+  display: block;
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.design-card:hover img {
+  transform: scale(1.05);
+}
+
+.design-card-content {
+  padding: 25px 23px 30px;
+}
+
+.design-card-content h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  color: #572f36;
+  margin: 0 0 15px;
+}
+
+.design-card-content p {
+  font-size: 14px;
+  color: #7c6b68;
+  line-height: 1.9;
+  min-height: 53px;
+  margin-bottom: 22px;
+}
+
+.design-button {
+  color: #9b5159;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid #c58b8b;
+  padding-bottom: 5px;
+}
+
+.design-button:hover {
+  color: #63323a;
+  border-color: #63323a;
+}
+
+
+/* ================= CUSTOM DESIGN SECTION ================= */
+
+.design-custom {
+  text-align: center;
+  padding: 90px 25px;
+  background: #f6eae4;
+}
+
+.design-custom h2 {
+  max-width: 750px;
+  margin: 10px auto 22px;
+}
+
+.design-custom > p:not(.eyebrow) {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  font-size: 15px;
+  line-height: 2;
+  color: #76615e;
+}
+
+
+/* ================= TABLET RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+  .design-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .design-card img {
+    height: 300px;
+  }
+
+  .design-gallery {
+    padding: 65px 5%;
+  }
+}
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 600px) {
+  .design-hero {
+    min-height: 300px;
+    padding: 55px 20px;
+  }
+
+  .design-hero h1 {
+    font-size: 36px;
+  }
+
+  .design-hero-content > p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .design-intro {
+    padding: 60px 22px;
+  }
+
+  .design-intro h2,
+  .section-heading h2,
+  .design-custom h2 {
+    font-size: 31px;
+  }
+
+  .design-gallery {
+    padding: 55px 20px;
+  }
+
+  .section-heading {
+    margin-bottom: 35px;
+  }
+
+  .design-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .design-card img {
+    height: 320px;
+  }
+
+  .design-card-content {
+    padding: 22px 20px 27px;
+  }
+
+  .design-card-content h3 {
+    font-size: 23px;
+  }
+
+  .design-custom {
+    padding: 65px 22px;
+  }
+
+  .hero-button {
+    padding: 13px 22px;
+    font-size: 13px;
+  }
+}
+.brand-name {
+  text-align: center;
+  padding: 15px;
+}
+
+.brand-name h1 {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 54px;
+  font-weight: bold;
+  color:dark rgb(240, 88, 114);
+  letter-spacing: 1px;
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.15);
+  margin-bottom: 8px;
+}
+
+.brand-name p {
+  color: #829447;
+  font-size: 14px;
+  letter-spacing: 2px;
+}

@@ -1,0 +1,365 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  color: #38232b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+.boutique-navbar {
+  background: #fff;
+  padding: 14px 0;
+  border-bottom: 2px solid #f3dce4;
+  box-shadow: 0 4px 18px rgba(100, 40, 65, 0.10);
+  position: relative;
+  z-index: 10;
+}
+
+.brand-name {
+  color: #913552;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.brand-icon {
+  color: #c35c7c;
+  font-size: 27px;
+  margin-right: 7px;
+}
+
+.boutique-navbar .nav-link {
+  color: #573d47;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0 7px;
+  transition: 0.3s;
+}
+
+.boutique-navbar .nav-link:hover,
+.boutique-navbar .nav-link.active {
+  color: #b33e68;
+}
+
+.boutique-btn,
+.hero-btn,
+.shop-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #963957;
+  color: #fff;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.boutique-btn {
+  padding: 10px 20px;
+  font-size: 13px;
+}
+
+.boutique-btn:hover,
+.hero-btn:hover,
+.shop-btn:hover {
+  background: #70243f;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* HERO BANNER */
+.hero-banner {
+  min-height: 330px;
+  padding: 55px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(135deg, #f9e2e8, #fff8f1, #f2d5df);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-label {
+  color: #a34463;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero-content h1 {
+  font-family: Georgia, serif;
+  color: #762b46;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.hero-content > p:not(.hero-label) {
+  color: #755d66;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-btn {
+  margin-top: 12px;
+  padding: 12px 25px;
+  font-size: 14px;
+}
+
+/* COLLECTION */
+.collection-section {
+  padding: 55px 0;
+  background: #fffaf8;
+}
+
+.collection-title {
+  text-align: center;
+  font-family: Georgia, serif;
+  color: #87344f;
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.collection-subtitle {
+  text-align: center;
+  color: #967680;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+/* PRODUCT CARDS */
+.dress-card {
+  height: 100%;
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid #f2e2e7;
+  box-shadow: 0 5px 18px rgba(104, 44, 67, 0.09);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.dress-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 28px rgba(104, 44, 67, 0.17);
+}
+
+.dress-card img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.dress-card:hover img {
+  transform: scale(1.04);
+}
+
+.dress-info {
+  padding: 18px 12px 22px;
+  text-align: center;
+}
+
+.dress-info h3 {
+  font-family: Georgia, serif;
+  color: #8f3658;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.dress-info p {
+  min-height: 40px;
+  color: #78656c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.shop-btn {
+  padding: 9px 16px;
+  font-size: 12px;
+}
+
+/* ABOUT */
+.about-section {
+  padding: 45px 20px;
+  text-align: center;
+  background: #f8e8ed;
+}
+
+.about-section h2 {
+  color: #87344f;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.about-section p {
+  max-width: 720px;
+  margin: auto;
+  color: #6e5660;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* FOOTER */
+.boutique-footer {
+  background: #4b2435;
+  color: #fff;
+  text-align: center;
+  padding: 35px 15px 18px;
+}
+
+.boutique-footer h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.boutique-footer p {
+  color: #f1dbe3;
+  font-size: 13px;
+}
+
+.footer-note {
+  margin-top: 15px;
+}
+
+.copyright {
+  border-top: 1px solid #80566a;
+  padding-top: 15px;
+  margin-top: 22px;
+}
+
+/* MOBILE */
+@media (max-width: 991px) {
+  .boutique-navbar .navbar-nav {
+    padding-top: 12px;
+    align-items: stretch !important;
+  }
+
+  .boutique-navbar .nav-link {
+    padding: 9px 4px;
+  }
+}
+
+@media (max-width: 576px) {
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .brand-icon {
+    font-size: 22px;
+  }
+
+  .hero-banner {
+    min-height: 270px;
+    padding: 40px 18px;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .collection-section {
+    padding: 35px 0;
+  }
+
+  .collection-title {
+    font-size: 25px;
+  }
+
+  .dress-card img {
+    height: 175px;
+  }
+
+  .dress-info {
+    padding: 13px 7px 16px;
+  }
+
+  .dress-info h3 {
+    font-size: 15px;
+  }
+
+  .dress-info p {
+    font-size: 12px;
+  }
+
+  .shop-btn {
+    padding: 8px 10px;
+  }
+}
+
+/* FOOTER DESIGN */
+.boutique-footer {
+  background: linear-gradient(135deg, #542438, #913d5e);
+  color: #ffffff;
+  text-align: center;
+  padding: 35px 15px 18px;
+  margin-top: 30px;
+  border-top: 4px solid #e8afc2;
+}
+
+.boutique-footer h2 {
+  color: #ffe0eb;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.boutique-footer p {
+  color: #f8e8ee;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.boutique-footer .footer-note {
+  font-size: 13px;
+  color: #f1d4df;
+  margin-top: 12px;
+}
+
+.boutique-footer .copyright {
+  border-top: 1px solid #b77b92;
+  padding-top: 15px;
+  margin-top: 22px;
+  margin-bottom: 0;
+  font-size: 12px;
+  color: #f8dce6;
+}
+
+.boutique-footer h2:hover {
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+@media (max-width: 576px) {
+  .boutique-footer {
+    padding: 28px 12px 15px;
+  }
+
+  .boutique-footer h2 {
+    font-size: 20px;
+  }
+
+  .boutique-footer p {
+    font-size: 12px;
+  }
+}

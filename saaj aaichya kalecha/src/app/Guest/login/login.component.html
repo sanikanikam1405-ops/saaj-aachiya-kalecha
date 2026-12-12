@@ -1,0 +1,76 @@
+<div class="login-page" [class.admin-login]="isAdminLogin">
+  <div class="login-container">
+
+    <section class="login-image">
+      <div class="image-content">
+        <h1>꧁साज आईच्या कलेचा꧂</h1>
+        <h4>✧ कलेतून उमललेलं सौंदर्य ✧</h4>
+      </div>
+    </section>
+
+    <section class="login-form">
+      <div class="logo">
+        <h2>Welcome Back!</h2>
+        <p>Login to your account</p>
+      </div>
+
+      <form (ngSubmit)="login()" #loginForm="ngForm">
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter your email"
+            required
+            email
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <p
+          *ngIf="message"
+          class="form-message"
+          [class.error-message]="isError"
+          role="status"
+        >
+          {{ message }}
+        </p>
+
+        <button
+          type="submit"
+          class="login-btn"
+          [disabled]="loginForm.invalid || loading"
+        >
+          {{ loading ? 'Logging in...' : 'Login' }}
+        </button>
+      </form>
+
+      <div class="register-link" *ngIf="!isAdminLogin">
+        <p>
+          Don't have an account?
+          <a routerLink="/registration">Create Account</a>
+        </p>
+      </div>
+
+      <div class="back-home">
+        <a routerLink="/">← Back to Home</a>
+      </div>
+    </section>
+
+  </div>
+</div>

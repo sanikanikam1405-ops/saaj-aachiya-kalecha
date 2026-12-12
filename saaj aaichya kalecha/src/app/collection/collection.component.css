@@ -1,0 +1,253 @@
+/* ===== COLLECTION PAGE ===== */
+
+.collection-page {
+    padding: 40px 7%;
+    min-height: 100vh;
+    background: #fffaf7;
+    color: #38251f;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.collection-page * {
+    box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+
+.collection-header {
+    text-align: center;
+    padding: 45px 15px 35px;
+}
+
+.eyebrow {
+    color: #a45b54;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.collection-header h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 48px);
+    color: #6d3734;
+    margin: 10px 0 18px;
+}
+
+.collection-header>p:last-child {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #75645e;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* ===== CATEGORY NAVIGATION ===== */
+
+.category-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 20px 0 40px;
+}
+
+.category-list a {
+    display: inline-block;
+    padding: 11px 23px;
+    border: 1px solid #d8b7ae;
+    border-radius: 30px;
+    color: #854b45;
+    background: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.category-list a:hover {
+    background: #854b45;
+    color: #fff;
+    border-color: #854b45;
+    transform: translateY(-2px);
+}
+
+/* ===== DESIGNS GRID ===== */
+
+.design-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* ===== DESIGN CARD ===== */
+
+.design-card {
+    background: #fff;
+    border: 1px solid #f0e1dc;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(74, 36, 16, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.design-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(74, 36, 16, 0.15);
+}
+
+/* ===== DESIGN IMAGE ===== */
+
+.design-card img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center;
+    background: #f3e7e1;
+}
+
+/* ===== DESIGN INFORMATION ===== */
+
+.design-info {
+    padding: 23px;
+}
+
+.design-category {
+    color: #a45b54;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+.design-info h2 {
+    color: #6d3734;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.design-info>p:not(.design-category) {
+    color: #75645e;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* ===== VIEW DESIGN BUTTON ===== */
+
+.view-button {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 5px;
+    background: #854b45;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.view-button:hover {
+    background: #63332f;
+}
+
+.view-button:focus-visible,
+.category-list a:focus-visible {
+    outline: 3px solid #c58b75;
+    outline-offset: 3px;
+}
+
+/* ===== BOTTOM MESSAGE ===== */
+
+.collection-message {
+    text-align: center;
+    padding: 65px 15px 35px;
+}
+
+.collection-message h2 {
+    color: #6d3734;
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 3vw, 32px);
+    margin-bottom: 15px;
+}
+
+.collection-message p {
+    color: #75645e;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ===== TABLET RESPONSIVE ===== */
+
+@media (max-width: 900px) {
+    .collection-page {
+        padding: 30px 5%;
+    }
+
+    .design-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .design-card img {
+        height: 280px;
+    }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+    .collection-page {
+        padding: 20px 5%;
+    }
+
+    .collection-header {
+        padding: 35px 5px 25px;
+    }
+
+    .collection-header h1 {
+        font-size: 32px;
+    }
+
+    .collection-header>p:last-child {
+        font-size: 14px;
+    }
+
+    .category-list {
+        gap: 9px;
+        margin-bottom: 30px;
+    }
+
+    .category-list a {
+        padding: 9px 15px;
+        font-size: 13px;
+    }
+
+    .design-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .design-card img {
+        height: 320px;
+    }
+
+    .design-info {
+        padding: 20px;
+    }
+
+    
+    .design-info h2 {
+        font-size: 22px;
+    }
+
+    .collection-message {
+        padding: 45px 8px 25px;
+    }
+}

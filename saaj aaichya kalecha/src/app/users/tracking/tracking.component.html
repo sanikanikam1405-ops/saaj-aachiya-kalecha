@@ -1,0 +1,80 @@
+<section class="tracking-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">ORDER UPDATES</p>
+      <h1>Track Your Orders</h1>
+      <p>Follow the progress of your boutique orders.</p>
+    </div>
+
+    <button type="button" (click)="loadTracking()" [disabled]="loading">
+      {{ loading ? 'Loading...' : 'Refresh' }}
+    </button>
+  </header>
+
+  <p *ngIf="errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading" class="info-message">Loading your orders...</p>
+
+  <div *ngIf="!loading && !errorMessage && orders.length === 0" class="empty-state">
+    <h2>No orders to track</h2>
+    <p>Your order updates will appear here.</p>
+  </div>
+
+  <div class="tracking-list" *ngIf="!loading && orders.length > 0">
+    <article class="tracking-card" *ngFor="let order of orders">
+      <header class="tracking-card-header">
+        <div>
+          <span class="order-label">ORDER</span>
+          <h2>#{{ order._id }}</h2>
+          <p>{{ order.createdAt | date: 'mediumDate' }}</p>
+        </div>
+
+        <span
+          class="status-badge"
+          [ngClass]="'status-' + order.orderStatus"
+        >
+          {{ order.orderStatus | titlecase }}
+        </span>
+      </header>
+
+      <div
+        *ngIf="order.orderStatus === 'cancelled'"
+        class="cancelled-message"
+      >
+        This order was cancelled.
+      </div>
+
+      <div
+        class="tracking-progress"
+        *ngIf="order.orderStatus !== 'cancelled'"
+      >
+        <div
+          class="tracking-step"
+          *ngFor="let step of statusSteps; let i = index"
+          [class.complete]="isStepComplete(order.orderStatus, i)"
+          [class.current]="isCurrentStep(order.orderStatus, step)"
+        >
+          <span class="step-dot">{{ i + 1 }}</span>
+          <span class="step-label">{{ step | titlecase }}</span>
+        </div>
+      </div>
+
+      <div class="tracking-items">
+        <div class="tracking-item" *ngFor="let item of order.items">
+          <span>
+            {{ item.design?.designName || 'Design unavailable' }}
+            × {{ item.quantity }}
+          </span>
+          <span>₹{{ item.price * item.quantity }}</span>
+        </div>
+      </div>
+
+      <footer class="tracking-total">
+        <span>Total Amount</span>
+        <strong>₹{{ order.totalAmount }}</strong>
+      </footer>
+    </article>
+  </div>
+</section>

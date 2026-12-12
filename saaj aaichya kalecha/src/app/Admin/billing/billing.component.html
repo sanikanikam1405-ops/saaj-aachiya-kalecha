@@ -1,0 +1,84 @@
+<section class="billing-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Billing</h1>
+      <p>View order totals and their payment records.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadBilling()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Loading...' : 'Refresh Billing' }}
+    </button>
+  </header>
+
+  <p *ngIf="errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading" class="info-message">Loading billing records...</p>
+
+  <div class="summary-grid">
+    <article class="summary-card">
+      <span>Total Billed</span>
+      <strong>₹{{ totalBilled }}</strong>
+    </article>
+
+    <article class="summary-card received-card">
+      <span>Payments Received</span>
+      <strong>₹{{ totalReceived }}</strong>
+    </article>
+
+    <article class="summary-card pending-card">
+      <span>Payments Pending</span>
+      <strong>₹{{ totalPending }}</strong>
+    </article>
+  </div>
+
+  <div class="table-wrap" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Amount</th>
+          <th>Order Status</th>
+          <th>Payment Method</th>
+          <th>Payment Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let row of rows">
+          <td class="order-id">#{{ row.orderId }}</td>
+          <td>{{ row.customerName }}</td>
+          <td>{{ row.items || '—' }}</td>
+          <td>₹{{ row.totalAmount }}</td>
+          <td>
+            <span class="status-pill">{{ row.orderStatus | titlecase }}</span>
+          </td>
+          <td>{{ row.paymentMethod | titlecase }}</td>
+          <td>
+            <span
+              class="status-pill"
+              [ngClass]="'payment-' + row.paymentStatus"
+            >
+              {{ row.paymentStatus | titlecase }}
+            </span>
+          </td>
+          <td>{{ row.createdAt | date: 'dd-MM-yyyy' }}</td>
+        </tr>
+
+        <tr *ngIf="rows.length === 0">
+          <td colspan="8" class="empty-cell">No billing records found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

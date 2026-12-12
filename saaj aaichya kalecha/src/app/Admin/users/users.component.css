@@ -1,0 +1,175 @@
+.users-container {
+  padding: 30px;
+  background: #f8f5f2;
+  min-height: 100vh;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-header h2 {
+  color: #51372e;
+  margin-bottom: 5px;
+}
+
+.page-header p {
+  color: #888;
+}
+
+.refresh-btn {
+  background: #8b5e4b;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.stats-card {
+  background: white;
+  padding: 20px;
+  width: 200px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+.stats-card h3 {
+  color: #777;
+}
+
+.stats-card h1 {
+  color: #8b5e4b;
+}
+
+.table-container {
+  background: white;
+  border-radius: 10px;
+  overflow-x: auto;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th,
+td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background: #8b5e4b;
+  color: white;
+}
+
+.role {
+  background: #e5f5e9;
+  color: #258447;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.admin-role {
+  background: #fce8d5;
+  color: #a45b18;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #b52a37;
+}
+
+.loading,
+.message,
+.no-data {
+  padding: 20px;
+  text-align: center;
+  color: #8b5e4b;
+}
+
+.stats-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 190px;
+  width: fit-content;
+  margin: 20px 0;
+  padding: 18px 22px;
+  border: 1px solid #eadde0;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #fff, #fff7f3);
+  box-shadow: 0 6px 18px rgba(75, 42, 50, 0.08);
+}
+
+.stats-card>div {
+  display: grid;
+  gap: 7px;
+}
+
+.stats-label {
+  color: #78676c;
+  font-size: 13px;
+}
+
+.stats-card strong {
+  color: #713447;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.stats-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  color: #713447;
+  background: #f7e9ec;
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-btn,
+.delete-btn {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 12px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-btn {
+  background: #895d4b;
+}
+
+.delete-btn {
+  background: #dc3545;
+}
+
+.protected-label {
+  color: #76552c;
+}

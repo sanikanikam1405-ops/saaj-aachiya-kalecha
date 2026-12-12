@@ -1,0 +1,163 @@
+:host {
+  display: block;
+  color: #382a30;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.profile-page {
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+
+.profile-header {
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #a16c55;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.profile-header h1 {
+  margin: 0;
+  color: #6e2e42;
+  font-family: Georgia, serif;
+  font-size: 29px;
+}
+
+.profile-header p:last-child {
+  margin: 7px 0 0;
+  color: #77696d;
+  font-size: 14px;
+}
+
+.profile-card {
+  display: grid;
+  gap: 17px;
+  padding: 24px;
+  border: 1px solid #eadfe1;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fff, #fffaf8);
+  box-shadow: 0 7px 22px rgba(75, 42, 50, 0.07);
+}
+
+.profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0e6e5;
+}
+
+.profile-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 50%;
+  color: #713447;
+  background: #f7e9ec;
+  font-size: 24px;
+}
+
+.profile-badge h2 {
+  margin: 0 0 6px;
+  color: #542c3b;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  color: #28643b;
+  background: #edf8f0;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.form-group {
+  display: grid;
+  gap: 7px;
+}
+
+.form-group label {
+  color: #493940;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #d9cdd1;
+  border-radius: 7px;
+  color: #382a30;
+  background: #fff;
+  font: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #914052;
+  outline: 3px solid rgba(145, 64, 82, 0.12);
+}
+
+.form-group input[readonly] {
+  color: #76696d;
+  background: #f7f4f2;
+}
+
+.form-group small {
+  color: #88777c;
+  font-size: 11px;
+}
+
+.profile-card button {
+  justify-self: start;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: #914052;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-card button:hover:not(:disabled) {
+  background: #743344;
+}
+
+.profile-card button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.message,
+.loading-message {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+
+.message {
+  color: #28643b;
+  background: #edf8f0;
+}
+
+.message.error-message {
+  color: #9c2533;
+  background: #fff0f1;
+}
+
+.loading-message {
+  color: #6f5360;
+  background: #f7eff1;
+}

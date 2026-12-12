@@ -1,0 +1,139 @@
+<div class="register-page">
+  <div class="register-container">
+
+    <div class="register-image">
+      <div class="image-content">
+        <h1>꧁साज आईच्या कलेचा꧂</h1>
+        <h5>✧ कलेतून उमललेलं सौंदर्य ✧</h5>
+      </div>
+    </div>
+
+    <div class="register-form">
+      <div class="logo">
+        <h2>Create Account</h2>
+        <p>Join Our Boutique Family</p>
+      </div>
+
+      <form #registerForm="ngForm" (ngSubmit)="register()">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            id="fullName"
+            type="text"
+            name="fullName"
+            [(ngModel)]="fullName"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter your email"
+            required
+            email
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="mobile">Mobile Number</label>
+          <input
+            id="mobile"
+            type="tel"
+            name="mobile"
+            [(ngModel)]="mobile"
+            placeholder="Enter 10 digit mobile number"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input
+            id="address"
+            type="text"
+            name="address"
+            [(ngModel)]="address"
+            placeholder="Enter your address"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Create password (at least 8 characters)"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            name="confirmPassword"
+            [(ngModel)]="confirmPassword"
+            placeholder="Confirm your password"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <div class="form-options">
+          <label class="remember">
+            <input
+              type="checkbox"
+              name="agreeTerms"
+              [(ngModel)]="agreeTerms"
+              required
+            />
+            I agree to Terms &amp; Conditions
+          </label>
+        </div>
+
+        <p
+          *ngIf="message"
+          class="form-message"
+          [class.error-message]="isError"
+          [class.success-message]="!isError"
+          role="status"
+        >
+          {{ message }}
+        </p>
+
+        <button
+          type="submit"
+          class="register-btn"
+          [disabled]="registerForm.invalid || loading"
+        >
+          {{ loading ? 'Creating account...' : 'Create Account' }}
+        </button>
+      </form>
+
+      <div class="login-link">
+        <p>
+          Already have an account?
+          <a routerLink="/login">Login</a>
+        </p>
+      </div>
+
+      <div class="back-home">
+        <a routerLink="/">← Back to Home</a>
+      </div>
+    </div>
+
+  </div>
+</div>

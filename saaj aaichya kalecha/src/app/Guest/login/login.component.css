@@ -1,0 +1,383 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* ================= LOGIN PAGE ================= */
+
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  overflow-x: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #fff8f5,
+    #f8e7e4,
+    #f3d8d5
+  );
+
+  font-family: Arial, sans-serif;
+}
+
+/* ================= MAIN CONTAINER ================= */
+
+.login-container {
+  width: min(100%, 950px);
+  max-width: 100%;
+  min-height: 580px;
+  margin: 0 auto;
+
+  display: flex;
+
+  background: #fffaf7;
+  border: 1px solid #ead4ce;
+  border-radius: 20px;
+  overflow: hidden;
+
+  box-shadow: 0 15px 40px rgba(100, 35, 50, 0.15);
+}
+
+/* ================= LEFT IMAGE SECTION ================= */
+
+.login-image {
+  position: relative;
+  width: 50%;
+  display: flex;
+  align-items: end;
+  padding: 45px;
+
+  background:
+    linear-gradient(
+      rgba(65, 25, 35, 0.35),
+      rgba(65, 25, 35, 0.70)
+    ),
+    url('/images/loginimg.jpg') center / cover no-repeat;
+}
+
+.login-image::before {
+  position: absolute;
+  inset: 15px;
+  content: "";
+
+  border: 2px solid #ead4ce;
+  border-radius: 14px;
+}
+
+.image-content {
+  position: relative;
+  z-index: 1;
+  color: #fffaf7;
+}
+
+.image-content h1 {
+  margin-bottom: 15px;
+
+  color: #f8d8b9;
+  font-family: Georgia, serif;
+  font-size: 33px;
+
+  text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.image-content p {
+  color: #fff5ef;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ================= RIGHT LOGIN FORM ================= */
+
+.login-form {
+  width: 50%;
+  min-width: 0;
+  padding: 55px 45px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  background: linear-gradient(
+    145deg,
+    #fffaf7,
+    #f8e7e4,
+    #f3d8d5
+  );
+}
+
+/* ================= HEADING ================= */
+
+.logo {
+  margin-bottom: 38px;
+  text-align: center;
+}
+
+.logo h2 {
+  margin-bottom: 10px;
+
+  color: #772e48;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: normal;
+}
+
+.logo p {
+  color: #a34a5e;
+  font-size: 14px;
+}
+
+/* ================= INPUT FIELDS ================= */
+
+.form-group {
+  margin-bottom: 23px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+
+  color: #713449;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 15px;
+
+  border: 1.5px solid #e7c2b8;
+  border-radius: 10px;
+  outline: none;
+
+  background: #fffdfb;
+  color: #482632;
+  font-size: 14px;
+
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: #9a4058;
+  background: #fffaf7;
+  box-shadow: 0 0 10px rgba(154, 64, 88, 0.2);
+}
+
+.form-group input::placeholder {
+  color: #bd9298;
+}
+
+/* ================= REMEMBER & FORGOT ================= */
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 28px;
+
+  font-size: 13px;
+}
+
+.remember {
+  color: #80636b;
+}
+
+.remember input {
+  margin-right: 5px;
+  accent-color: #84364f;
+}
+
+.form-options a {
+  color: #84364f;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: 0.3s;
+}
+
+.form-options a:hover {
+  color: #a34a5e;
+  text-decoration: underline;
+}
+
+/* ================= LOGIN BUTTON ================= */
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+
+  border: 1px solid #ead4ce;
+  border-radius: 30px;
+
+  background: linear-gradient(
+    135deg,
+    #742b48,
+    #913e58,
+    #a94d66
+  );
+
+  color: #fffaf7;
+  font-size: 17px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 0 7px 18px rgba(100, 35, 50, 0.18);
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  transform: translateY(-3px);
+
+  border-color: #9a4058;
+  background: #f3d8d5;
+  color: #542337;
+
+  box-shadow: 0 10px 22px rgba(100, 35, 50, 0.2);
+}
+
+/* ================= REGISTER LINK ================= */
+
+.register-link {
+  margin-top: 28px;
+
+  color: #80636b;
+  font-size: 14px;
+  text-align: center;
+}
+
+.register-link a {
+  color: #84364f;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  color: #a34a5e;
+  text-decoration: underline;
+}
+
+/* ================= BACK HOME ================= */
+
+.back-home {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.back-home a {
+  color: #84364f;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: 0.3s;
+}
+
+.back-home a:hover {
+  color: #a34a5e;
+}
+
+/* ================= FORM MESSAGE ================= */
+
+.form-message {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 700px) {
+  .login-page {
+    padding: 15px;
+  }
+
+  .login-container {
+    flex-direction: column;
+    border-radius: 18px;
+  }
+
+  .login-image {
+    width: 100%;
+    min-height: 230px;
+  }
+
+  .login-form {
+    width: 100%;
+    padding: 35px 25px;
+  }
+
+  .image-content h1 {
+    font-size: 25px;
+  }
+
+  .logo h2 {
+    font-size: 27px;
+  }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+.login-btn:focus-visible,
+.form-options a:focus-visible,
+.register-link a:focus-visible,
+.back-home a:focus-visible {
+  outline: 3px solid #a94d66;
+  outline-offset: 4px;
+}
+.login-page.admin-login {
+  background: linear-gradient(135deg, #edf7ef, #dcefe0, #c8e2ce);
+}
+
+.login-page.admin-login .login-container {
+  border-color: #bfd8c3;
+}
+
+.login-page.admin-login .login-form {
+  background: linear-gradient(145deg, #ffffff, #f3faf3, #e5f2e6);
+}
+
+.login-page.admin-login .logo h2 {
+  color: #315c3b;
+}
+
+.login-page.admin-login .logo p,
+.login-page.admin-login .form-group label {
+  color: #47794e;
+}
+
+.login-page.admin-login .form-group input {
+  border-color: #bfd8c3;
+}
+
+.login-page.admin-login .form-group input:focus {
+  border-color: #52845a;
+  background: #fbfef9;
+  box-shadow: 0 0 10px rgba(82, 132, 90, 0.2);
+}
+
+.login-page.admin-login .login-btn {
+  border-color: #a9c38e;
+  background: linear-gradient(135deg, #315c3b, #47794e, #679266);
+}
+
+.login-page.admin-login .login-btn:hover {
+  border-color: #86a96f;
+  background: #dcebd5;
+  color: #315c3b;
+}
+
+.login-page.admin-login .register-link a,
+.login-page.admin-login .back-home a,
+.login-page.admin-login .form-options a {
+  color: #41734b;
+}

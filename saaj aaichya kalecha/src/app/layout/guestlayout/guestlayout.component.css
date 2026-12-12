@@ -1,0 +1,135 @@
+.admin-profile-link {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  margin: 5px 0;
+  place-items: center;
+  border: 1px solid #ead6c7;
+  border-radius: 50%;
+  color: #713447;
+  background: #fffaf6;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.admin-profile-link:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  background: #713447;
+}
+
+.admin-profile-link svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 991px) {
+  .admin-profile-link {
+    margin: 8px 0;
+  }
+}
+/* Profile icon dropdown */
+.profile-menu {
+  position: relative;
+  list-style: none;
+}
+
+.profile-menu details {
+  position: relative;
+}
+
+.profile-menu summary {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid #ead4ce;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fffaf7, #f8e8e5);
+  color: #82384d;
+  transition: 0.2s ease;
+}
+
+.profile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-menu summary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgb(100 40 62 / 18%);
+}
+
+.profile-menu summary svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1000;
+  width: 210px;
+  padding: 10px;
+  border: 1px solid #edd9d2;
+  border-radius: 14px;
+  background: #fffaf7;
+  box-shadow: 0 12px 28px rgb(67 35 42 / 18%);
+}
+
+.profile-dropdown::before {
+  position: absolute;
+  top: -7px;
+  right: 15px;
+  width: 12px;
+  height: 12px;
+  content: "";
+  transform: rotate(45deg);
+  border-top: 1px solid #edd9d2;
+  border-left: 1px solid #edd9d2;
+  background: #fffaf7;
+}
+
+.profile-dropdown a {
+  display: block;
+  margin: 3px 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  color: #64283e;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.profile-dropdown a:hover {
+  transform: translateX(3px);
+  background: #f6e8e5;
+  color: #9d4058;
+}
+
+@media (max-width: 991px) {
+  .profile-dropdown {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+}
+.profile-dropdown a:last-child {
+  color: #3f7d4a;
+}
+
+.profile-dropdown a:last-child:hover {
+  color: #2f6339;
+  background: #edf6ed;
+}

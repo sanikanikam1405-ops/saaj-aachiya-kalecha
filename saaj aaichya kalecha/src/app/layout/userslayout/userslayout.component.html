@@ -1,0 +1,66 @@
+<nav class="navbar navbar-expand-lg user-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/user/">
+    
+      <h1>꧁ साज आईच्या कलेचा ꧂</h1>
+
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/user/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/user/profile">Profile</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/user/measurements">Measurements</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/user/gallery">Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/user/orders">Orders</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/user/tracking">Tracking</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/user/payments">Payment</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/user/feedback">Feedback</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/user/contact">Contact</a>
+        </li>
+        <li class="nav-item">
+          <button
+            type="button"
+            class="nav-link logout-button"
+            (click)="logout()"
+          >
+            Logout
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="user-page-content">
+  <router-outlet></router-outlet>
+</main>

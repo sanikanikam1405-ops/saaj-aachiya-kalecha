@@ -1,0 +1,62 @@
+<section class="orders-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">YOUR BOUTIQUE ORDERS</p>
+      <h1>My Orders</h1>
+      <p>View your order details and current status.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadOrders()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Loading...' : 'Refresh' }}
+    </button>
+  </header>
+
+  <p *ngIf="errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading" class="info-message">Loading your orders...</p>
+
+  <div class="empty-state" *ngIf="!loading && !errorMessage && orders.length === 0">
+    <h2>No orders yet</h2>
+    <p>Your orders will appear here after you place them.</p>
+    <a routerLink="/designs" class="shop-button">Explore Designs</a>
+  </div>
+
+  <div class="order-list" *ngIf="!loading && orders.length > 0">
+    <article class="order-card" *ngFor="let order of orders">
+      <header class="order-heading">
+        <div>
+          <span class="order-label">ORDER</span>
+          <h2>#{{ order._id }}</h2>
+          <p>{{ order.createdAt | date: 'mediumDate' }}</p>
+        </div>
+
+        <span
+          class="status-badge"
+          [ngClass]="'status-' + order.orderStatus"
+        >
+          {{ order.orderStatus | titlecase }}
+        </span>
+      </header>
+
+      <div class="order-item" *ngFor="let item of order.items">
+        <div>
+          <strong>{{ item.design?.designName || 'Design unavailable' }}</strong>
+          <span> × {{ item.quantity }}</span>
+        </div>
+        <strong>₹{{ item.price * item.quantity }}</strong>
+      </div>
+
+      <footer class="order-total">
+        <span>Total Amount</span>
+        <strong>₹{{ order.totalAmount }}</strong>
+      </footer>
+    </article>
+  </div>
+</section>

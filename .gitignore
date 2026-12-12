@@ -1,0 +1,14 @@
+# Node modules
+**/node_modules/
+
+# Angular cache and build
+**/.angular/
+**/dist/
+
+# Environment secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+*.log

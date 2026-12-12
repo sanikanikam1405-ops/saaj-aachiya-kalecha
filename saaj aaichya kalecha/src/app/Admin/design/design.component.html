@@ -1,0 +1,153 @@
+<section class="admin-design-page">
+  <header class="page-header">
+    <h1>Design Management</h1>
+    <p>Add, edit, and remove boutique designs.</p>
+  </header>
+
+  <p *ngIf="successMessage" class="success-message" role="status">
+    {{ successMessage }}
+  </p>
+
+  <p *ngIf="errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </p>
+
+  <section class="design-form-section">
+    <h2>{{ editingId ? 'Edit Design' : 'Add a Design' }}</h2>
+
+    <form #designForm="ngForm" (ngSubmit)="saveDesign()">
+      <div class="form-group">
+        <label for="designName">Design Name</label>
+        <input
+          id="designName"
+          name="designName"
+          type="text"
+          [(ngModel)]="form.designName"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <input
+          id="category"
+          name="category"
+          type="text"
+          placeholder="For example: Blouse"
+          [(ngModel)]="form.category"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="3"
+          [(ngModel)]="form.description"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="price">Price (₹)</label>
+        <input
+          id="price"
+          name="price"
+          type="number"
+          min="0"
+          [(ngModel)]="form.price"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="image">Image Path or URL</label>
+        <input
+          id="image"
+          name="image"
+          type="text"
+          placeholder="/images/paithani-blouse.jpg"
+          [(ngModel)]="form.image"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select
+          id="status"
+          name="status"
+          [(ngModel)]="form.status"
+        >
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          [disabled]="designForm.invalid || saving"
+        >
+          {{
+            saving
+              ? 'Saving...'
+              : editingId
+                ? 'Update Design'
+                : 'Add Design'
+          }}
+        </button>
+
+        <button
+          *ngIf="editingId"
+          type="button"
+          class="secondary-button"
+          (click)="resetForm()"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="design-list-section">
+    <h2>Existing Designs</h2>
+
+    <p *ngIf="loading">Loading designs...</p>
+
+    <p *ngIf="!loading && designs.length === 0">
+      No designs found.
+    </p>
+
+    <div class="design-list" *ngIf="!loading && designs.length > 0">
+      <article class="design-item" *ngFor="let design of designs">
+        <img
+          *ngIf="design.image"
+          [src]="design.image"
+          [alt]="design.designName"
+        />
+
+        <div class="design-info">
+          <h3>{{ design.designName }}</h3>
+          <p>{{ design.category }} · ₹{{ design.price }}</p>
+          <p>{{ design.description }}</p>
+          <span class="status">{{ design.status }}</span>
+        </div>
+
+        <div class="item-actions">
+          <button type="button" (click)="editDesign(design)">
+            Edit
+          </button>
+
+          <button
+            type="button"
+            class="delete-button"
+            (click)="deleteDesign(design)"
+          >
+            Delete
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+</section>

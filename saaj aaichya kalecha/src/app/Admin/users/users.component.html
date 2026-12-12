@@ -1,0 +1,95 @@
+<div class="users-container">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h2>Users Management</h2>
+      <p>View registered users and manage their accounts.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-btn"
+      (click)="loadUsers()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Loading...' : 'Refresh Users' }}
+    </button>
+  </header>
+
+  <div class="stats-card">
+    <div>
+      <span class="stats-label">Total Users</span>
+      <strong>{{ users.length }}</strong>
+    </div>
+    <span class="stats-icon" aria-hidden="true">♙</span>
+  </div>
+
+  <p *ngIf="message" class="message" role="status">
+    {{ message }}
+  </p>
+
+  <p *ngIf="loading" class="loading">
+    Loading users...
+  </p>
+
+  <div class="table-container" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Sr. No.</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Joined Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let user of users; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td class="user-name">{{ user.fullName }}</td>
+          <td>{{ user.email }}</td>
+
+          <td>
+            <span class="role" [class.admin-role]="user.role === 'admin'">
+              {{ user.role }}
+            </span>
+          </td>
+
+          <td>{{ user.createdAt | date: 'dd-MM-yyyy' }}</td>
+
+          <td class="actions">
+            <ng-container *ngIf="user.role !== 'admin'; else protectedUser">
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editUser(user)"
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteUser(user._id)"
+              >
+                Delete
+              </button>
+            </ng-container>
+
+            <ng-template #protectedUser>
+              <span class="protected-label">Protected</span>
+            </ng-template>
+          </td>
+        </tr>
+
+        <tr *ngIf="users.length === 0">
+          <td colspan="6" class="no-data">
+            No users found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

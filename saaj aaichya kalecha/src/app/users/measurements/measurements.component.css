@@ -1,0 +1,175 @@
+.measurements-page {
+  width: min(1000px, calc(100% - 32px));
+  margin: 32px auto;
+  color: #542a35;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+  padding: 26px;
+  border: 1px solid #f0dcd7;
+  border-radius: 17px;
+  background: linear-gradient(120deg, #fffaf7, #f8e9e6);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #a34b52;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+  color: #672d40;
+  font-family: Georgia, serif;
+  font-size: 32px;
+}
+
+.page-header p:last-child {
+  margin: 0;
+  color: #80666a;
+}
+
+.refresh-btn,
+.save-btn {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #934153;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.refresh-btn:disabled,
+.save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.measurement-card {
+  padding: 26px;
+  border: 1px solid #efdfdc;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px #572c3510;
+}
+
+.form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.form-heading h2 {
+  margin: 0;
+  color: #672d40;
+  font-family: Georgia, serif;
+}
+
+.form-heading span {
+  color: #80666a;
+  font-size: 13px;
+}
+
+.measurement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.measurement-grid label,
+.notes-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #673946;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #e7c9c3;
+  border-radius: 8px;
+  outline: none;
+  background: #fffdfc;
+  color: #542a35;
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #a34b52;
+  box-shadow: 0 0 0 3px #a34b5218;
+}
+
+.notes-field {
+  margin-top: 20px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.save-btn {
+  margin-top: 22px;
+}
+
+.message,
+.info-message {
+  margin: 14px 0;
+  padding: 13px 16px;
+  border-radius: 9px;
+}
+
+.success-message {
+  background: #eaf7ed;
+  color: #23653a;
+}
+
+.error-message {
+  background: #fff0f0;
+  color: #a02e37;
+}
+
+.info-message {
+  color: #80666a;
+}
+
+@media (max-width: 700px) {
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .measurement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 460px) {
+  .measurement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .measurement-card {
+    padding: 18px;
+  }
+}

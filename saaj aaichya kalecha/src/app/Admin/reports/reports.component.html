@@ -1,0 +1,78 @@
+<section class="reports-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Boutique Reports</h1>
+      <p>A quick overview of customers, orders and payments.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadReports()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Loading...' : 'Refresh Reports' }}
+    </button>
+  </header>
+
+  <p *ngIf="errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading" class="info-message">Loading report data...</p>
+
+  <div class="stats-grid">
+    <article class="stat-card">
+      <span>Total Customers</span>
+      <strong>{{ totalUsers }}</strong>
+    </article>
+
+    <article class="stat-card">
+      <span>Total Orders</span>
+      <strong>{{ totalOrders }}</strong>
+    </article>
+
+    <article class="stat-card">
+      <span>Pending Orders</span>
+      <strong>{{ pendingOrders }}</strong>
+    </article>
+
+    <article class="stat-card revenue-card">
+      <span>Payments Received</span>
+      <strong>₹{{ paidRevenue }}</strong>
+    </article>
+  </div>
+
+  <section class="recent-section">
+    <h2>Recent Orders</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let order of recentOrders">
+            <td>#{{ order._id }}</td>
+            <td>{{ customerName(order.customer) }}</td>
+            <td>{{ order.createdAt | date: 'dd-MM-yyyy' }}</td>
+            <td>{{ order.orderStatus | titlecase }}</td>
+            <td>₹{{ order.totalAmount }}</td>
+          </tr>
+
+          <tr *ngIf="!loading && recentOrders.length === 0">
+            <td colspan="5" class="empty-cell">No orders available.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

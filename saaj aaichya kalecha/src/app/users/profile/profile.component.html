@@ -1,0 +1,79 @@
+<section class="profile-page">
+  <header class="profile-header">
+    <p class="eyebrow">MY ACCOUNT</p>
+    <h1>My Profile</h1>
+    <p>View and update your contact details.</p>
+  </header>
+
+  <p *ngIf="message" class="message" [class.error-message]="isError" role="status">
+    {{ message }}
+  </p>
+
+  <p *ngIf="loading" class="loading-message">Loading profile...</p>
+
+  <form
+    *ngIf="!loading && profile"
+    #profileForm="ngForm"
+    class="profile-card"
+    (ngSubmit)="updateProfile()"
+  >
+    <div class="profile-badge">
+      <span class="profile-icon" aria-hidden="true">👤</span>
+      <div>
+        <h2>{{ profile.fullName }}</h2>
+        <span class="role-badge">{{ profile.role }}</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <input
+        id="fullName"
+        name="fullName"
+        type="text"
+        [(ngModel)]="form.fullName"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        [value]="profile.email"
+        readonly
+      />
+      <small>Email address cannot be changed here.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="mobile">Mobile Number</label>
+      <input
+        id="mobile"
+        name="mobile"
+        type="tel"
+        [(ngModel)]="form.mobile"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="address">Address</label>
+      <textarea
+        id="address"
+        name="address"
+        rows="3"
+        [(ngModel)]="form.address"
+        required
+      ></textarea>
+    </div>
+
+    <button type="submit" [disabled]="profileForm.invalid || saving">
+      {{ saving ? 'Saving...' : 'Save Changes' }}
+    </button>
+  </form>
+</section>

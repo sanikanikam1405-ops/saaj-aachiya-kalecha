@@ -1,0 +1,66 @@
+<section class="gallery-page">
+  <header class="gallery-header">
+    <div>
+      <p class="eyebrow">साज आईच्या कलेचा</p>
+      <h1>Design Gallery</h1>
+      <p>Explore beautiful boutique designs made with love.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadGallery()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Loading...' : 'Refresh Gallery' }}
+    </button>
+  </header>
+
+  <div class="gallery-toolbar">
+    <label for="gallerySearch">Search designs</label>
+    <input
+      id="gallerySearch"
+      type="search"
+      [(ngModel)]="searchTerm"
+      placeholder="Search by design or category"
+    />
+  </div>
+
+  <p *ngIf="errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading" class="info-message">Loading designs...</p>
+
+  <div class="design-grid" *ngIf="!loading && !errorMessage">
+    <article class="design-card" *ngFor="let design of filteredDesigns">
+      <img
+        [src]="design.image || fallbackImage"
+        [alt]="design.designName"
+        loading="lazy"
+      />
+
+      <div class="design-content">
+        <span class="category">{{ design.category }}</span>
+        <h2>{{ design.designName }}</h2>
+        <p>{{ design.description || 'Beautiful boutique design.' }}</p>
+
+        <div class="card-footer">
+          <strong>₹{{ design.price }}</strong>
+
+          <a
+            [routerLink]="['/designs', categoryPath(design.category)]"
+            class="view-button"
+          >
+            View Designs →
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <div *ngIf="filteredDesigns.length === 0" class="empty-state">
+      <h2>No designs found</h2>
+      <p>Try a different search, or check back later for new designs.</p>
+    </div>
+  </div>
+</section>

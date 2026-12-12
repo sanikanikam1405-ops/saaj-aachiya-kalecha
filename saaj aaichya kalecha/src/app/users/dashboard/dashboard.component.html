@@ -1,0 +1,101 @@
+<main class="user-dashboard">
+  <section class="welcome-card">
+    <div>
+      <p class="eyebrow">साज आईच्या कलेचा</p>
+      <h1>Welcome, {{ userName }}!</h1>
+      <p class="welcome-text">
+        Explore your boutique account, follow your orders, and discover
+        beautiful designs made with love.
+      </p>
+
+      <a routerLink="/designs" class="primary-button">
+        Explore Designs
+      </a>
+    </div>
+
+    <div class="welcome-art" aria-hidden="true">✿</div>
+  </section>
+
+  <section class="quick-section">
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h2>What would you like to do?</h2>
+
+    <div class="quick-grid">
+      <a routerLink="/user/profile" class="quick-card">
+        <span class="card-icon">👤</span>
+        <span>
+          <strong>My Profile</strong>
+          <small>View and update your details</small>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a routerLink="/user/measurements" class="quick-card">
+        <span class="card-icon">📏</span>
+        <span>
+          <strong>Measurements</strong>
+          <small>Manage your fitting details</small>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a routerLink="/user/gallery" class="quick-card">
+        <span class="card-icon">🧵</span>
+        <span>
+          <strong>My Gallery</strong>
+          <small>Browse your saved designs</small>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a routerLink="/user/orders" class="quick-card">
+        <span class="card-icon">🛍️</span>
+        <span>
+          <strong>My Orders</strong>
+          <small>View your boutique orders</small>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a routerLink="/user/tracking" class="quick-card">
+        <span class="card-icon">📦</span>
+        <span>
+          <strong>Track Orders</strong>
+          <small>Check the latest order status</small>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a routerLink="/user/payments" class="quick-card">
+        <span class="card-icon">💳</span>
+        <span>
+          <strong>Payments</strong>
+          <small>View your payment records</small>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a routerLink="/user/feedback" class="quick-card">
+        <span class="card-icon">💬</span>
+        <span>
+          <strong>Feedback</strong>
+          <small>Share your experience</small>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a routerLink="/user/contact" class="quick-card">
+        <span class="card-icon">☎️</span>
+        <span>
+          <strong>Contact Boutique</strong>
+          <small>Get in touch with us</small>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="dashboard-footer">
+    ✧ Thoughtful designs, made with love. ✧
+  </footer>
+</main>

@@ -1,0 +1,55 @@
+<section class="enquiries-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">CUSTOMER MESSAGES</p>
+      <h1>Enquiries</h1>
+      <p>Messages sent through the boutique Contact form.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadEnquiries()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Loading...' : 'Refresh Enquiries' }}
+    </button>
+  </header>
+
+  <p *ngIf="errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading" class="info-message">Loading enquiries...</p>
+
+  <div
+    *ngIf="!loading && !errorMessage && enquiries.length === 0"
+    class="empty-state"
+  >
+    <h2>No enquiries yet</h2>
+    <p>New customer messages will appear here.</p>
+  </div>
+
+  <div class="enquiry-list" *ngIf="!loading && enquiries.length > 0">
+    <article class="enquiry-card" *ngFor="let enquiry of enquiries">
+      <header class="enquiry-heading">
+        <div>
+          <h2>{{ enquiry.fullName }}</h2>
+          <p>{{ enquiry.createdAt | date: 'medium' }}</p>
+        </div>
+
+        <span class="status-badge">{{ enquiry.status | titlecase }}</span>
+      </header>
+
+      <div class="contact-details">
+        <p><strong>Email:</strong> {{ enquiry.email }}</p>
+        <p><strong>Mobile:</strong> {{ enquiry.mobile }}</p>
+      </div>
+
+      <div class="message-box">
+        <strong>Message</strong>
+        <p>{{ enquiry.message }}</p>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+<section class="admin-orders">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">BOUTIQUE MANAGEMENT</p>
+      <h1>Orders</h1>
+      <p>Review customer orders and update their status.</p>
+    </div>
+
+    <button type="button" class="refresh-button" (click)="loadOrders()">
+      Refresh Orders
+    </button>
+  </header>
+
+  <p *ngIf="successMessage" class="success-message" role="status">
+    {{ successMessage }}
+  </p>
+
+  <p *ngIf="errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading" class="info-message">Loading orders...</p>
+
+  <div *ngIf="!loading && orders.length === 0" class="empty-state">
+    <h2>No orders yet</h2>
+    <p>Orders will appear here when they are available.</p>
+  </div>
+
+  <div class="orders-list" *ngIf="!loading && orders.length > 0">
+    <article class="order-card" *ngFor="let order of orders">
+      <header class="order-card-header">
+        <div>
+          <span class="order-label">ORDER</span>
+          <h2>#{{ order._id }}</h2>
+          <p class="order-date">{{ order.createdAt | date: 'medium' }}</p>
+        </div>
+
+        <span class="status-badge" [ngClass]="'status-' + order.orderStatus">
+          {{ order.orderStatus }}
+        </span>
+      </header>
+
+      <div class="customer-details">
+        <h3>Customer</h3>
+        <p><strong>{{ order.customer.fullName }}</strong></p>
+        <p>{{ order.customer.email }}</p>
+        <p>{{ order.customer.mobile }}</p>
+      </div>
+
+      <div class="order-items">
+        <h3>Items</h3>
+
+        <div class="order-item" *ngFor="let item of order.items">
+          <span>{{ item.design.designName }} × {{ item.quantity }}</span>
+          <span>₹{{ item.price * item.quantity }}</span>
+        </div>
+      </div>
+
+      <p *ngIf="order.notes" class="order-notes">
+        <strong>Notes:</strong> {{ order.notes }}
+      </p>
+
+      <footer class="order-card-footer">
+        <div class="total-amount">
+          <span>Total</span>
+          <strong>₹{{ order.totalAmount }}</strong>
+        </div>
+
+        <div class="order-actions">
+          <label>
+            <span class="visually-hidden">Order status</span>
+            <select [(ngModel)]="pendingStatus[order._id]">
+              <option *ngFor="let status of statuses" [value]="status">
+                {{ status | titlecase }}
+              </option>
+            </select>
+          </label>
+
+          <button
+            type="button"
+            class="update-button"
+            (click)="updateStatus(order)"
+          >
+            Update Status
+          </button>
+
+          <button
+            type="button"
+            class="delete-button"
+            (click)="deleteOrder(order)"
+          >
+            Delete
+          </button>
+        </div>
+      </footer>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,125 @@
+<nav class="navbar navbar-expand-lg boutique-navbar">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">
+      <span class="brand-icon">✿</span>
+      <span class="brand-name">꧁༺ साज आईच्या कलेचा ༻꧂✿</span>
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#boutiqueMenu"
+      aria-controls="boutiqueMenu"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="boutiqueMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/collection"
+            routerLinkActive="active"
+          >
+            Collection
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/designs"
+            routerLinkActive="active"
+          >
+            Designs
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/about"
+            routerLinkActive="active"
+          >
+            About Us
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/registration"
+            routerLinkActive="active"
+          >
+            Registration
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/login"
+            [queryParams]="{ role: 'user' }"
+            routerLinkActive="active"
+          >
+            Login
+          </a>
+        </li>
+
+        <li class="nav-item profile-menu">
+          <details>
+            <summary
+              class="admin-profile-link"
+              aria-label="Choose login type"
+              title="Choose login type"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+              </svg>
+            </summary>
+
+            <div class="profile-dropdown">
+              <a
+                routerLink="/login"
+                [queryParams]="{ role: 'user' }"
+              >
+                User Login
+              </a>
+
+              <a
+                routerLink="/login"
+                [queryParams]="{ role: 'admin' }"
+              >
+                Admin Login
+              </a>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="page-content">
+  <router-outlet></router-outlet>
+</main>

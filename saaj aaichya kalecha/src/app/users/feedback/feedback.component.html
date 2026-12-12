@@ -1,0 +1,61 @@
+<section class="feedback-page">
+  <header class="page-header">
+    <p class="eyebrow">WE VALUE YOUR THOUGHTS</p>
+    <h1>Share Your Feedback</h1>
+    <p>Tell us about your experience with our boutique.</p>
+  </header>
+
+  <p
+    *ngIf="message"
+    class="message"
+    [class.error-message]="isError"
+    [class.success-message]="!isError"
+    role="status"
+  >
+    {{ message }}
+  </p>
+
+  <form #feedbackForm="ngForm" class="feedback-card" (ngSubmit)="submitFeedback()">
+    <label for="rating">Your Rating</label>
+    <select id="rating" name="rating" [(ngModel)]="rating" required>
+      <option [ngValue]="5">5 - Excellent</option>
+      <option [ngValue]="4">4 - Very Good</option>
+      <option [ngValue]="3">3 - Good</option>
+      <option [ngValue]="2">2 - Fair</option>
+      <option [ngValue]="1">1 - Needs Improvement</option>
+    </select>
+
+    <label for="feedbackMessage">Your Feedback</label>
+    <textarea
+      id="feedbackMessage"
+      name="feedbackMessage"
+      [(ngModel)]="messageText"
+      rows="5"
+      maxlength="1000"
+      placeholder="Write your feedback here..."
+      required
+    ></textarea>
+
+    <button type="submit" [disabled]="feedbackForm.invalid || submitting">
+      {{ submitting ? 'Submitting...' : 'Submit Feedback' }}
+    </button>
+  </form>
+
+  <section class="previous-feedback">
+    <h2>Your Previous Feedback</h2>
+
+    <p *ngIf="loading">Loading feedback...</p>
+
+    <article class="feedback-item" *ngFor="let item of feedbackList">
+      <div class="feedback-meta">
+        <strong>Rating: {{ item.rating }}/5</strong>
+        <span>{{ item.createdAt | date: 'mediumDate' }}</span>
+      </div>
+      <p>{{ item.message }}</p>
+    </article>
+
+    <p *ngIf="!loading && feedbackList.length === 0">
+      You have not submitted feedback yet.
+    </p>
+  </section>
+</section>

@@ -1,0 +1,183 @@
+.billing-page {
+  padding: 28px;
+  color: #542a35;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding: 25px;
+  border: 1px solid #f0dcd7;
+  border-radius: 17px;
+  background: linear-gradient(120deg, #fffaf7, #f8e9e6);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #a34b52;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+  color: #672d40;
+  font: 32px Georgia, serif;
+}
+
+.page-header p:last-child {
+  margin: 0;
+  color: #80666a;
+}
+
+.refresh-button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #934153;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.refresh-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.summary-card {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid #efdfdc;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 7px 20px #572c350c;
+}
+
+.summary-card span {
+  color: #80666a;
+  font-size: 14px;
+}
+
+.summary-card strong {
+  color: #672d40;
+  font: 28px Georgia, serif;
+}
+
+.received-card {
+  background: #f2f7ed;
+}
+
+.pending-card {
+  background: #fff8e8;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #efdfdc;
+  border-radius: 14px;
+  background: white;
+}
+
+table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 14px;
+  background: #8c5e4b;
+  color: white;
+  text-align: left;
+}
+
+td {
+  padding: 14px;
+  border-bottom: 1px solid #f1e5e2;
+  vertical-align: top;
+}
+
+.order-id {
+  max-width: 150px;
+  overflow-wrap: anywhere;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 18px;
+  background: #edf0e5;
+  color: #526545;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.payment-paid {
+  background: #edf7ed;
+  color: #326543;
+}
+
+.payment-pending {
+  background: #fff3dc;
+  color: #805b1d;
+}
+
+.payment-failed,
+.payment-refunded {
+  background: #fff0f0;
+  color: #a02e37;
+}
+
+.payment-not-recorded {
+  background: #f1eeee;
+  color: #6e6262;
+}
+
+.empty-cell {
+  padding: 24px;
+  color: #80666a;
+  text-align: center;
+}
+
+.error-message,
+.info-message {
+  padding: 13px 16px;
+  border-radius: 9px;
+}
+
+.error-message {
+  background: #fff0f0;
+  color: #a02e37;
+}
+
+.info-message {
+  color: #80666a;
+}
+
+@media (max-width: 750px) {
+  .billing-page {
+    padding: 16px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

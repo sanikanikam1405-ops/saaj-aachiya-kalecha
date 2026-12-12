@@ -1,0 +1,51 @@
+<section class="feedback-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">CUSTOMER REVIEWS</p>
+      <h1>Customer Feedback</h1>
+      <p>Read ratings and messages submitted by customers.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadFeedback()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Loading...' : 'Refresh Feedback' }}
+    </button>
+  </header>
+
+  <p *ngIf="errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading" class="info-message">Loading feedback...</p>
+
+  <div
+    *ngIf="!loading && !errorMessage && feedbackList.length === 0"
+    class="empty-state"
+  >
+    <h2>No feedback yet</h2>
+    <p>Customer feedback will appear here after it is submitted.</p>
+  </div>
+
+  <div class="feedback-list" *ngIf="!loading && feedbackList.length > 0">
+    <article class="feedback-card" *ngFor="let item of feedbackList">
+      <header class="feedback-heading">
+        <div>
+          <h2>{{ item.customer?.fullName || 'Customer' }}</h2>
+          <p>{{ item.customer?.email || 'Email unavailable' }}</p>
+        </div>
+
+        <span class="rating">★ {{ item.rating }} / 5</span>
+      </header>
+
+      <p class="feedback-message">{{ item.message }}</p>
+
+      <footer class="feedback-date">
+        Submitted {{ item.createdAt | date: 'medium' }}
+      </footer>
+    </article>
+  </div>
+</section>

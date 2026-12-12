@@ -1,0 +1,40 @@
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <h2 class="sidebar-brand">साज Admin</h2>
+        <button type="button" class="admin-logout-btn" (click)="logout()">
+  Logout
+</button>
+
+        <nav aria-label="Admin navigation">
+            <ul>
+                <li><a routerLink="/admin">Home</a></li>
+                <li><a routerLink="/admin/users">Users</a></li>
+                <li><a routerLink="/admin/designs">Designs</a></li>
+                <li><a routerLink="/admin/orders">Orders</a></li>
+                <li><a routerLink="/admin/measurements">Measurements</a></li>
+                <li><a routerLink="/admin/billing">Billing</a></li>
+                <li><a routerLink="/admin/payments">Payments</a></li>
+                <li><a routerLink="/admin/reports">Reports</a></li>
+                <li><a routerLink="/admin/feedback">Feedback</a></li>
+                <li><a routerLink="/admin/enquiries">Enquiries</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <h1>Welcome to Admin Dashboard</h1>
+
+            <a routerLink="/admin" class="header-profile" aria-label="Open Admin Dashboard" title="Admin Dashboard">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+                </svg>
+            </a>
+        </header>
+
+        <section class="admin-content">
+            <router-outlet></router-outlet>
+        </section>
+    </main>
+</div>
