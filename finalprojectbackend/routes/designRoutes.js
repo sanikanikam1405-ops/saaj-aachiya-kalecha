@@ -10,11 +10,11 @@ const {
     deleteDesign
 } = require('../controllers/designController');
 
-const authMiddleware = require('../Middleware/authMiddleware');
-const adminMiddleware = require('../Middleware/adminMiddleware');
+const authmiddleware = require('../middleware/authmiddleware');
+const adminmiddleware = require('../middleware/adminmiddleware');
 
 // ADD DESIGN
-router.post('/', authMiddleware, adminMiddleware, createDesign);
+router.post('/', authmiddleware, adminmiddleware, createDesign);
 
 // GET ALL DESIGNS
 router.get('/', getAllDesigns);
@@ -23,9 +23,9 @@ router.get('/', getAllDesigns);
 router.get('/:id', getSingleDesign);
 
 // UPDATE DESIGN
-router.put('/:id', authMiddleware, adminMiddleware, updateDesign);
+router.put('/:id', authmiddleware, adminmiddleware, updateDesign);
 
 // DELETE DESIGN
-router.delete('/:id', authMiddleware, adminMiddleware, deleteDesign);
+router.delete('/:id', authmiddleware, adminmiddleware, deleteDesign);
 
 module.exports = router;
