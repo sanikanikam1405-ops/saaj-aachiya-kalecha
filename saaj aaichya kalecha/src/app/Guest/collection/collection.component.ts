@@ -38,7 +38,7 @@ export class CollectionComponent implements OnInit {
 
   ngOnInit(): void {
     this.http
-      .get<DesignsResponse>('http://localhost:5000/api/admin/designs')
+      .get<DesignsResponse>('https://saaj-aaichya-kalecha-backend.onrender.com/api/admin/designs')
       .subscribe({
         next: (response) => {
           this.designs = response.designs.filter(

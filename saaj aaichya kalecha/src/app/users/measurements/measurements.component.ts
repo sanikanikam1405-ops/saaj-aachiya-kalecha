@@ -37,7 +37,7 @@ export class MeasurementsComponent implements OnInit {
   isError = false;
 
   private readonly apiUrl =
-    'http://localhost:5000/api/measurements/my-measurements';
+    'https://saaj-aaichya-kalecha-backend.onrender.com/api/measurements/my-measurements';
 
   constructor(private http: HttpClient) {}
 

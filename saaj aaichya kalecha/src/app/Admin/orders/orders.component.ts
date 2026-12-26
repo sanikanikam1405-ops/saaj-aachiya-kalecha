@@ -53,7 +53,7 @@ interface OrdersResponse {
   styleUrls: ['./orders.component.css']
 })
 export class OrdersComponent implements OnInit {
-  private readonly apiUrl = 'http://localhost:5000/api/admin/orders';
+  private readonly apiUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/admin/orders';
 
   orders: AdminOrder[] = [];
   pendingStatus: Record<string, OrderStatus> = {};

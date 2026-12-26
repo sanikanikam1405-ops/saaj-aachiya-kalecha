@@ -32,7 +32,7 @@ export class FeedbackComponent implements OnInit {
   message = '';
   isError = false;
 
-  private readonly apiUrl = 'http://localhost:5000/api/feedback';
+  private readonly apiUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/feedback';
 
   constructor(private http: HttpClient) {}
 

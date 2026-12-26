@@ -57,8 +57,8 @@ export class BillingComponent implements OnInit {
   loading = false;
   errorMessage = '';
 
-  private readonly ordersUrl = 'http://localhost:5000/api/admin/orders';
-  private readonly paymentsUrl = 'http://localhost:5000/api/admin/payments';
+  private readonly ordersUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/admin/orders';
+  private readonly paymentsUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/admin/payments';
 
   constructor(private http: HttpClient) {}
 

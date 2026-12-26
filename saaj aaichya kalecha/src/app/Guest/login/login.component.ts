@@ -31,7 +31,7 @@ export class LoginComponent implements OnInit {
   loading = false;
   isAdminLogin = false;
 
-  private readonly apiUrl = 'http://localhost:5000/api/auth/login';
+  private readonly apiUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/auth/login';
 
   constructor(
     private http: HttpClient,

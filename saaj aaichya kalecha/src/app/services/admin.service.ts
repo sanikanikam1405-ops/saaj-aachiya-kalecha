@@ -32,7 +32,7 @@ export interface BasicResponse {
     providedIn: 'root'
 })
 export class AdminService {
-    private readonly apiUrl = 'http://localhost:5000/api/admin';
+    private readonly apiUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/admin';
 
     constructor(private http: HttpClient) { }
 

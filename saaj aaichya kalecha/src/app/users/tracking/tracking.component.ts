@@ -41,7 +41,7 @@ export class TrackingComponent implements OnInit {
     'completed'
   ];
 
-  private readonly apiUrl = 'http://localhost:5000/api/orders/my-orders';
+  private readonly apiUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/orders/my-orders';
 
   constructor(private http: HttpClient) {}
 

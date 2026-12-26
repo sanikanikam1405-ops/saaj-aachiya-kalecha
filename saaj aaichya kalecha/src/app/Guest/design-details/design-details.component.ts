@@ -58,10 +58,10 @@ export class DesignDetailsComponent implements OnInit {
   readonly fallbackImage = '/images/paithaniblouse.jpg';
 
   private readonly designsApiUrl =
-    'http://localhost:5000/api/admin/designs';
+    'https://saaj-aaichya-kalecha-backend.onrender.com/api/admin/designs';
 
   private readonly ordersApiUrl =
-    'http://localhost:5000/api/orders';
+    'https://saaj-aaichya-kalecha-backend.onrender.com/api/orders';
 
   private readonly categoryTitles: Record<string, string> = {
     blouse: 'Blouse Designs',

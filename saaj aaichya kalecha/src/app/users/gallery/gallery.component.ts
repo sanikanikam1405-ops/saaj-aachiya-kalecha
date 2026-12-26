@@ -34,7 +34,7 @@ export class GalleryComponent implements OnInit {
   searchTerm = '';
 
   readonly fallbackImage = '/images/paithaniblouse.jpg';
-  private readonly apiUrl = 'http://localhost:5000/api/admin/designs';
+  private readonly apiUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/admin/designs';
 
   constructor(private http: HttpClient) {}
 

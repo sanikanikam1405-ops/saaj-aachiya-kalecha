@@ -27,7 +27,7 @@ export class ContactusComponent {
   feedbackMessage = '';
   isError = false;
 
-  private readonly apiUrl = 'http://localhost:5000/api/enquiries';
+  private readonly apiUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/enquiries';
 
   constructor(private http: HttpClient) {}
 

@@ -30,7 +30,7 @@ export class EnquiriesComponent implements OnInit {
   loading = false;
   errorMessage = '';
 
-  private readonly apiUrl = 'http://localhost:5000/api/admin/enquiries';
+  private readonly apiUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/admin/enquiries';
 
   constructor(private http: HttpClient) {}
 

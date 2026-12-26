@@ -30,7 +30,7 @@ export class AdminlayoutComponent {
     }
 
     this.http.post(
-      'http://localhost:5000/api/auth/logout',
+      'https://saaj-aaichya-kalecha-backend.onrender.com/api/auth/logout',
       {},
       {
         headers: new HttpHeaders({

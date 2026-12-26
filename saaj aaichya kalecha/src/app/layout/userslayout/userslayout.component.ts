@@ -28,7 +28,7 @@ export class UserslayoutComponent {
     });
 
     this.http.post(
-      'http://localhost:5000/api/auth/logout',
+      'https://saaj-aaichya-kalecha-backend.onrender.com/api/auth/logout',
       {},
       { headers }
     ).subscribe({

@@ -37,7 +37,7 @@ export class RegisterComponent {
   isError = false;
   loading = false;
 
-  private readonly apiUrl = 'http://localhost:5000/api/auth/register';
+  private readonly apiUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/auth/register';
 
   constructor(private http: HttpClient) {}
 

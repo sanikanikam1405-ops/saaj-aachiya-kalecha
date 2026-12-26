@@ -39,7 +39,7 @@ export class ProfileComponent implements OnInit {
   message = '';
   isError = false;
 
-  private readonly apiUrl = 'http://localhost:5000/api/auth/profile';
+  private readonly apiUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/auth/profile';
 
   constructor(private http: HttpClient) {}
 

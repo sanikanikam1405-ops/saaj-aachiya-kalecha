@@ -36,7 +36,7 @@ export class PaymentsComponent implements OnInit {
   errorMessage = '';
 
   private readonly apiUrl =
-    'http://localhost:5000/api/payments/my-payments';
+    'https://saaj-aaichya-kalecha-backend.onrender.com/api/payments/my-payments';
 
   constructor(private http: HttpClient) {}
 

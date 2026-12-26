@@ -35,9 +35,9 @@ export class ReportsComponent implements OnInit {
   loading = false;
   errorMessage = '';
 
-  private readonly usersUrl = 'http://localhost:5000/api/admin/users';
-  private readonly ordersUrl = 'http://localhost:5000/api/admin/orders';
-  private readonly paymentsUrl = 'http://localhost:5000/api/admin/payments';
+  private readonly usersUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/admin/users';
+  private readonly ordersUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/admin/orders';
+  private readonly paymentsUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/admin/payments';
 
   constructor(private http: HttpClient) {}
 

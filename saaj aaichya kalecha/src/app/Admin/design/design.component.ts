@@ -33,7 +33,7 @@ interface DesignResponse {
   styleUrls: ['./design.component.css']
 })
 export class DesignComponent implements OnInit {
-  private readonly apiUrl = 'http://localhost:5000/api/admin/designs';
+  private readonly apiUrl = 'https://saaj-aaichya-kalecha-backend.onrender.com/api/admin/designs';
 
   designs: Design[] = [];
   loading = false;
