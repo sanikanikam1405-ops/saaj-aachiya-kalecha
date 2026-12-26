@@ -1,4 +1,3 @@
-
 const express = require('express');
 const router = express.Router();
 
@@ -10,8 +9,8 @@ const {
     deleteDesign
 } = require('../controllers/designController');
 
-const authMiddleware = require('../Middleware/authMiddleware');
-const adminMiddleware = require('../Middleware/adminMiddleware');
+const authMiddleware = require('../middleware/authMiddleware');
+const adminMiddleware = require('../middleware/adminMiddleware');
 
 // ADD DESIGN
 router.post('/', authMiddleware, adminMiddleware, createDesign);
